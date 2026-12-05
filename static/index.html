@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#d6001c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Esselunga Optimizer</title>
+  <link rel="manifest" href="/static/manifest.json" />
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">🛒</span>
+        <div>
+          <h1>Esselunga Optimizer</h1>
+          <p class="subtitle">Percorso spesa intelligente</p>
+        </div>
+      </div>
+      <div class="store-picker-wrap">
+        <label for="storeSelect" class="sr-only">Seleziona punto vendita</label>
+        <select id="storeSelect" class="store-select" aria-label="Punto vendita Esselunga">
+          <option value="modena_morane">Modena - Via Morane</option>
+          <option value="modena_canaletto">Modena - Via Canaletto</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Input Card -->
+    <section class="card input-card" id="inputSection">
+      <div class="card-header-row">
+        <h2>La tua lista</h2>
+        <div class="input-actions-row">
+          <button type="button" id="exampleBtn" class="btn-ghost btn-sm">Esempio</button>
+          <label for="fileInput" class="btn-ghost btn-sm file-label">
+            📄 Carica .txt
+            <input type="file" id="fileInput" accept=".txt,text/plain" hidden />
+          </label>
+        </div>
+      </div>
+
+      <textarea
+        id="rawList"
+        class="list-textarea"
+        rows="7"
+        placeholder="Scrivi o incolla la lista (una riga per prodotto):&#10;2x Latte scremato B&#10;Miele L (2)&#10;Biscotti TL x2&#10;Banane 1kg&#10;Petto di pollo T"
+      ></textarea>
+
+      <div class="cta-row">
+        <button type="button" id="optimizeBtn" class="btn-primary btn-lg">
+          <span class="btn-text">Ottimizza Percorso</span>
+          <span class="spinner hidden" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <p id="errorBanner" class="error-banner hidden" role="alert"></p>
+    </section>
+
+    <!-- Results Section -->
+    <section id="resultsSection" class="results-section hidden" aria-live="polite">
+      <div class="progress-sticky">
+        <div class="progress-top">
+          <div>
+            <strong id="progressCount">0 / 0</strong> presi
+            <span id="storeBadge" class="store-pill"></span>
+          </div>
+          <div class="progress-actions">
+            <button type="button" id="clearCheckedBtn" class="btn-ghost btn-xs">Resetta spunte</button>
+            <button type="button" id="toggleInputBtn" class="btn-ghost btn-xs">Modifica lista</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div id="routeContainer" class="route-container"></div>
+    </section>
+  </main>
+
+  <!-- Override Modal (Bottom Sheet on mobile) -->
+  <div id="overrideModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="modalTitle">Correggi corsia</h3>
+        <button type="button" id="closeModalBtn" class="btn-icon" aria-label="Chiudi">✕</button>
+      </div>
+      <form id="overrideForm" class="modal-body">
+        <p class="modal-product-name" id="modalProductName"></p>
+        <input type="hidden" id="overrideQuery" />
+
+        <label class="field-label" for="overrideDepartment">Reparto</label>
+        <select id="overrideDepartment" class="field-input">
+          <option value="Ortofrutta">Ortofrutta</option>
+          <option value="Panetteria">Panetteria</option>
+          <option value="Corsie">Corsie</option>
+          <option value="Macelleria">Macelleria</option>
+          <option value="Pescheria">Pescheria</option>
+          <option value="Gastronomia">Gastronomia</option>
+          <option value="Latticini e Freschi">Latticini e Freschi</option>
+          <option value="Surgelati">Surgelati</option>
+          <option value="Non trovato">Non trovato</option>
+        </select>
+
+        <label class="field-label" for="overrideAisle">Corsia (es. Corsia 4, opzionale)</label>
+        <input type="text" id="overrideAisle" class="field-input" placeholder="Es. Corsia 4 oppure lascia vuoto" />
+
+        <div class="modal-actions">
+          <button type="button" id="cancelModalBtn" class="btn-ghost">Annulla</button>
+          <button type="submit" class="btn-primary">Salva e ricalcola</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

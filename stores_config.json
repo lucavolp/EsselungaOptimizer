@@ -1,0 +1,76 @@
+{
+  "stores": [
+    {
+      "store_id": "modena_morane",
+      "name": "Esselunga Modena Via Morane",
+      "address": "Via Morane 240, 41100 Modena (MO)",
+      "esselunga_store_id": "1027",
+      "esselunga_code": "464",
+      "esselunga_name": "MODL",
+      "aisle_count": 14,
+      "zones": [
+        {
+          "id": "ingresso_ortofrutta",
+          "label": "Ingresso / Ortofrutta",
+          "direction": "Ingresso -> Reparto Freschi"
+        },
+        {
+          "id": "corsie",
+          "label": "Corsie",
+          "direction": "Serpentina S-Shape"
+        },
+        {
+          "id": "banco_freschi",
+          "label": "Banco Freschi / Macelleria / Pescheria / Gastronomia",
+          "direction": "Perimetro Fondo"
+        },
+        {
+          "id": "surgelati",
+          "label": "Surgelati",
+          "direction": "Verso le Casse"
+        },
+        {
+          "id": "casse_non_trovato",
+          "label": "Casse / Non trovato",
+          "direction": "Fine percorso"
+        }
+      ]
+    },
+    {
+      "store_id": "modena_canaletto",
+      "name": "Esselunga Modena Via Canaletto",
+      "address": "Via Canaletto Sud 109, 41122 Modena (MO)",
+      "esselunga_store_id": "1081",
+      "esselunga_code": "469",
+      "esselunga_name": "ETTL",
+      "aisle_count": 12,
+      "zones": [
+        {
+          "id": "ingresso_ortofrutta",
+          "label": "Ingresso / Ortofrutta",
+          "direction": "Ingresso -> Reparto Freschi"
+        },
+        {
+          "id": "corsie",
+          "label": "Corsie",
+          "direction": "Serpentina S-Shape"
+        },
+        {
+          "id": "banco_freschi",
+          "label": "Banco Freschi / Macelleria / Pescheria / Gastronomia",
+          "direction": "Perimetro Fondo"
+        },
+        {
+          "id": "surgelati",
+          "label": "Surgelati",
+          "direction": "Verso le Casse"
+        },
+        {
+          "id": "casse_non_trovato",
+          "label": "Casse / Non trovato",
+          "direction": "Fine percorso"
+        }
+      ]
+    }
+  ]
+}
